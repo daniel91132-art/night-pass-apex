@@ -1,0 +1,21 @@
+Night Pass APEX • Engine recording credits
+
+The following two recordings are dedicated to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+2018 Maserati GranTurismo • myeclecticself
+Car Engine: Maserati GranTurismo Switch to Sport Mode and Launch
+https://freesound.org/people/myeclecticself/sounds/585215/
+Source preview https://cdn.freesound.org/previews/585/585215_1252192-hq.mp3
+
+2012 Formula 1 Renault V8 demonstration • Ears68
+F-1raceCar-IdleAndRaceStartDemo.wav
+https://freesound.org/people/Ears68/sounds/181187/
+Source preview https://cdn.freesound.org/previews/181/181187_2214631-hq.mp3
+
+Production
+Seven edited excerpts, mono downmix at 32 kHz. Noise reduction, equalization,
+cycle alignment, cosine crossfades and saturation. Packed in v8.wav.
+The engine varies pitch, timbre and relative balance with RPM and throttle.
+The license above applies to the two listed source recordings.
+No affiliation with vehicle makers, teams or sporting organizations is implied.

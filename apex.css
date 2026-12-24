@@ -1,0 +1,179 @@
+/* APEX — evening time trials */
+:root{--ice:#86f9ff;--mist:#10172c;--glint:1px solid #d9edff50}
+#lockup{top:10.2%}
+#edition{display:flex;align-items:center;gap:.45em;margin:1.4vh 0 0 .16em;letter-spacing:.36em;font:italic 900 clamp(17px,min(2vw,3.3vh),34px)/1 Logo;color:var(--ice);filter:drop-shadow(0 0 9px #49eaff66)}
+#edition i{width:3.9em;height:3px;transform:skewX(-26deg);background:linear-gradient(90deg,#89faff,#89faff00)}
+#edition i:first-child{background:repeating-linear-gradient(90deg,#89faff 0 20%,transparent 20% 33.33%);width:1.22em}
+#route{margin-top:clamp(10px,2.2vh,28px)}
+#launch{bottom:max(var(--bottom),5.5vh);width:clamp(268px,25vw,382px)}
+#target{width:100%;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:9px;background:linear-gradient(100deg,#0b122add,#111a32bc);border:var(--glint);border-left:3px solid var(--accent);border-radius:5px;height:clamp(43px,6vh,56px);margin:0 0 12px;font-weight:800;letter-spacing:.06em}
+#target span{white-space:nowrap}
+#target svg:first-child{color:var(--accent);width:21px}
+#target svg:last-child{width:14px;margin-left:3px}
+#target b{font:700 1.22em Gauge,sans-serif;color:var(--accent);margin-left:auto;letter-spacing:.04em}
+#target:hover,#tierList button:enabled:hover,#touchMode button:hover{background:#303853df}
+#personal{position:absolute;bottom:calc(100% + 1px);left:0;display:flex;gap:6px;align-items:center}
+#carBadge{pointer-events:auto;position:absolute;bottom:5.4vh;right:4vw;display:flex;gap:12px;align-items:center;background:transparent;text-shadow:0 2px 5px #08091c;filter:drop-shadow(1px 1px 4px #090e20);padding:10px}
+#carBadge i{width:7px;transform:skew(-15deg);height:21px}
+#carBadge strong{font:italic 900 23px Logo}
+#carBadge span{font-size:14px;letter-spacing:.08em;border-left:1px solid #fff7;padding-left:12px}
+#carBadge:hover span{color:var(--ice)}
+#targets{margin:0 auto 20px}
+#targets p{margin:10px auto 18px;color:#e6e7ef;font-weight:700}
+#targets #collection{font-size:15px;margin-top:19px;color:#ffcd8d}
+#tierList{display:grid;gap:9px}
+#tierList button{display:flex;align-items:center;gap:12px;background:#141b32db;border:var(--glint);border-radius:6px;height:60px;padding:0 17px;text-align:left}
+#tierList button[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(100deg,#313a56,#14172f)}
+#tierList i{width:14px;height:14px;background:var(--accent);transform:rotate(45deg);box-shadow:inset 0 0 0 3px #fff3,0 0 15px #ffffff33}
+#tierList button:nth-child(n+4) i{border:2px solid var(--accent);background:transparent}
+#tierList span{color:var(--accent);font-size:13px}
+#tierList b{margin-left:auto;color:var(--accent);font:700 20px Gauge,sans-serif;letter-spacing:.03em}
+#tierList button:nth-child(n+4) b{font-size:16px}
+#tierList button:disabled{opacity:.55;cursor:default}
+#touchMode{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:700;margin:8px 0}
+#touchMode button{border-radius:5px;background:#111932cc;border:var(--glint);padding:7px 10px;font-size:14px}
+#touchMode button:first-of-type{margin-left:auto}
+#touchMode button[aria-pressed=true]{background:#ff6035;color:#fff}
+#touchNote{margin:6px 0 16px;color:#e1e8ff;font-size:14px;text-align:left}
+#award{font-weight:900;font-size:21px;letter-spacing:.1em;color:#7bfff0}
+#margin{margin:7px auto;color:#e8eeff;font-weight:700;font-variant-numeric:tabular-nums}
+#stats{margin:20px auto}
+#stats b{font-size:clamp(19px,5vw,26px)}
+#nextTier{display:block;font-weight:800;margin:15px auto 10px;padding:12px 18px;color:var(--ice);border:1px solid #85f8ff88;background:#0a2239bb;border-radius:5px;width:min(100%,294px)}
+#nextTier:hover{background:#17778a88}
+#ghostPin{position:absolute;top:0;height:10px;width:4px;background:var(--ice);box-shadow:0 0 9px #00eeff}
+#gap{font:700 clamp(15px,1.7vw,20px) Gauge,sans-serif;white-space:nowrap;display:flex;align-items:baseline;gap:7px;padding:3px 6px 3px 0;width:max-content}
+#gap span{font:800 14px sans-serif}
+#map{top:calc(var(--top) + clamp(95px,9vw,112px))}
+#navigator{filter:drop-shadow(0 2px 4px #090c24)}
+#turnBar{height:4px;width:76px;background:#0c183bbf;transform:skewX(-25deg);margin-top:5px}
+#turnBar i{display:block;height:100%;background:var(--ice);transform-origin:left}
+#navigator[data-phase=near] #turnBar{visibility:hidden}
+#navigator:is([data-phase=release],[data-phase=boost]) #cue{color:#95ffea}
+#navigator[data-phase=boost] #arrow{fill:currentColor;stroke-width:3}
+#navigator[data-phase=turn] #arrow{color:white!important}
+#feedback[data-kind=nitro]{color:var(--ice);text-shadow:0 2px #07519d,0 0 18px #20d4ff}
+#feedback[data-kind=hit]{font:900 clamp(19px,4vh,32px) sans-serif}
+#tank{position:absolute;left:max(var(--edge),env(safe-area-inset-left));bottom:calc(var(--bottom) + 1.6vh);min-width:110px}
+#combo{color:#ffdda1;font-size:17px;letter-spacing:.04em;margin-bottom:8px}
+#nitro{pointer-events:auto;touch-action:none;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:68px;width:138px;border:1px solid #b4e8ff99;background:linear-gradient(110deg,#09132bdd,#152b48cc);border-radius:7px;color:#c9e8ff;overflow:hidden;padding:0 10px 5px}
+#nitro svg{width:26px;fill:currentColor;stroke:none}
+#nitro strong{display:block;font:italic 900 20px/1.2 Logo}
+#nitro small{display:block;font:700 15px/1.2 Gauge,sans-serif;letter-spacing:.1em;color:inherit}
+#nitro i{position:absolute;inset:auto 0 0;height:6px;background:var(--ice);transform-origin:left}
+#nitro[data-state=full],#nitro[data-state=active]{border-color:var(--ice);box-shadow:0 0 22px #40eaff8c;background:linear-gradient(115deg,#66edff,#adfff1);color:#081e36}
+#nitro[data-state=active] i{background:#1464bb}
+#nitro[data-state=full] i{background:linear-gradient(90deg,#12b6d5,#fff,#12b6d5);background-size:200%;animation:charge 1s linear infinite}
+@keyframes charge{to{background-position:200%}}
+#steer{bottom:calc(var(--bottom) + .5vh);width:min(28vw,244px);left:50%;transform:translateX(-50%)}
+@media (min-aspect-ratio:91/100) and (max-height:680px){
+ #tip{display:none} #choose{margin-top:9px} #choose button{height:39px} #start{height:49px}
+ #target{margin-bottom:9px;height:39px} #lockup{top:8%} #launch{bottom:max(var(--bottom),4vh)}
+ #carBadge{bottom:2vh} #homeStars{margin-top:5px}
+}
+@media (max-aspect-ratio:91/100){
+ #lockup{top:max(10vh,calc(var(--top) + 51px))}
+ #edition{font-size:clamp(16px,4vw,23px);margin-top:10px}
+ #route{margin-top:12px}
+ #launch{width:min(78vw,368px);bottom:max(3.6vh,var(--bottom));left:49%}
+ #target{height:45px;margin-bottom:10px}
+ #carBadge{display:none}
+ #map{top:calc(var(--top) + 91px);width:min(21vw,115px)}
+ #tank{left:4vw;bottom:calc(var(--bottom) + 1.2vh)}
+ #nitro{width:96px;height:62px;gap:4px;padding-inline:4px}
+ #nitro svg{width:18px} #nitro strong{font-size:16px}
+ #combo{font-size:14px} #steer{width:29vw;bottom:calc(var(--bottom) + 1.6vh)}
+ #speedometer{bottom:calc(var(--bottom) + 1.3vh);width:26vw;right:4vw}
+ #velocity{font-size:clamp(34px,10vw,63px)} #gear{font-size:16px}
+ #steerText{font-size:13px}
+ #navigator{top:calc(var(--top) + 27px)}
+ #navigator svg{height:43px}
+ #turnBar{width:58px}
+ #tip{font-size:13px} #personal{margin-bottom:5px}
+}
+@media(max-aspect-ratio:91/100) and (max-height:785px){
+ #launch{bottom:max(2.4vh,var(--bottom))}
+ #tip{display:none} #choose{margin-top:8px} #choose button{height:39px}
+ #start{height:48px} #target{height:40px;margin-bottom:8px}
+ #homeStars{margin-top:5px} 
+}
+@media(max-height:550px) and (orientation:landscape){
+ #launch{width:clamp(203px,29vw,262px);bottom:max(9px,env(safe-area-inset-bottom))}
+ #start{height:clamp(38px,10vh,48px)}
+ #choose{margin-top:6px} #choose button{height:clamp(33px,9.2vh,42px)}
+ #target{margin-bottom:7px;font-size:14px;height:clamp(33px,9vh,42px);padding:0 7px;gap:5px}
+ #carBadge,#personal{display:none}
+ #lockup{top:6%} #edition{font-size:15px;margin-top:8px} #route{margin-top:8px}
+ #map{width:65px;top:calc(var(--top) + 77px)}
+ #remain{font-size:14px} #gap{font-size:15px}
+ #navigator svg{height:34px} #cue{font-size:14px} #turnBar{width:52px;margin-top:2px}
+ #nitro{height:49px;width:102px;padding:0 6px 4px;gap:4px} #nitro svg{width:18px} #nitro strong{font-size:16px}
+ #combo{font-size:14px;margin-bottom:5px} #tank{bottom:var(--bottom)}
+ #steer{width:21vw;left:28%;bottom:var(--bottom)} #steerText{font-size:12px;height:13px}
+ #touchNote{display:none} #touchMode{margin:4px 0;font-size:14px}
+ #touchMode button{padding:4px 6px}
+ #tierList button{height:41px} #tierList{gap:6px}
+ #targets p,#targets #collection{margin:6px auto;font-size:14px} #targets{margin-bottom:10px}
+ #stats{margin:10px auto} #stats b{font-size:20px} #award{font-size:17px}
+ #nextTier{margin:8px auto;padding-block:8px}
+ #feedback{top:30%;font-size:24px}
+}
+@media (max-height:375px) and (orientation:landscape){
+ #homeStars{display:none} #edition{font-size:13px}
+ #map{width:52px}
+ #lockup{left:5%;top:4%}
+}
+@media(max-width:365px){
+ #nitro{width:79px} #nitro svg{width:13px}
+ #tierList button{gap:7px;padding-inline:9px}
+ #utility{gap:4px} #utility button{height:35px;width:35px}
+ #target{font-size:14px}
+ #stats b{font-size:17px}
+ #steerText{font-size:12px}
+ #gear{margin-right:2px}
+}
+@media(min-aspect-ratio:91/100) and (max-width:850px){
+ #launch{left:4vw;transform:none;width:clamp(199px,32vw,267px)}
+ #lockup{left:5vw}
+ #carBadge,#tip,#choose svg,#start i{display:none}
+ #choose button{font-size:14px}
+ #target{font-size:14px;gap:6px;padding:0 7px}
+ #target svg:first-child{width:18px}
+ #utility{right:12px;gap:5px}
+ #utility button{width:39px;height:39px}
+ #utility #garageOpen,#utility #tempoButton{padding-inline:9px;min-width:0}
+}
+@media(min-aspect-ratio:91/100) and (max-width:590px) and (min-height:376px){
+ #lockup{top:calc(var(--top) + 46px)}
+ #homeStars,#personal{display:none}
+ #target svg:first-child{display:none}
+ #launch{width:clamp(156px,36vw,198px)}
+ #target{font-size:13px}
+ #start{font-size:16px}
+ #choose{gap:4px}
+ #choose button{font-size:13px}
+}
+@media(min-aspect-ratio:91/100) and (max-width:656px){
+ #steer{left:50%}
+ #tank{left:10px}
+ #nitro{width:92px;height:52px}
+ #nitro svg{width:15px}
+ #nitro strong{font-size:16px}
+ #speedometer{right:10px;width:98px}
+ #velocity{font-size:38px}
+ #gear{font-size:16px}
+}
+@media(max-aspect-ratio:91/100) and (max-height:570px){
+ #lockup{top:calc(var(--top) + 45px)}
+ #edition{margin-top:5px;font-size:14px}
+ #route{margin-top:6px;font-size:13px}
+ #homeStars{display:none}
+ #launch{bottom:max(10px,env(safe-area-inset-bottom))}
+ #target{height:36px;margin-bottom:6px}
+ #start{height:42px}
+ #choose button{height:36px}
+}
+@media(prefers-reduced-motion:reduce){#nitro i{animation:none!important}}
+@media(max-aspect-ratio:91/100),(max-height:545px){
+ #utility #garageOpen::before{content:"";display:block;width:5px;height:15px;transform:skew(-12deg);background:var(--selected);border:1px solid #fff7;margin-right:1px}
+}

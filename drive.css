@@ -1,0 +1,241 @@
+#orbitHint{position:absolute;bottom:calc(max(var(--bottom),5.5%) + clamp(49px,5.6vw,76px));left:max(var(--space),env(safe-area-inset-left));font-size:13px;color:#d8e6fc;letter-spacing:.035em;text-shadow:0 2px 4px #050514bf;pointer-events:none}
+#spinCar{position:absolute;bottom:max(var(--bottom),5.5%);right:calc(var(--space) + 116px);width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff42;border-radius:50%;background:#171a33a8;backdrop-filter:blur(8px)}
+#spinCar[aria-pressed=true]{background:#dd5229d6;border-color:#ff9466}
+#spinCar svg{width:22px}
+@media(max-width:830px),(max-height:610px){
+ #spinCar{bottom:auto;top:var(--top);right:calc(var(--space) + 54px);height:37px;width:37px}
+ #orbitHint{bottom:calc(max(var(--bottom),5.5%) + 47px);font-size:12px}
+}
+@media(max-aspect-ratio:1/1),(max-width:650px) and (min-height:510px){
+ #spinCar{bottom:auto;top:max(8px,env(safe-area-inset-top));right:calc(var(--space) + 52px);height:37px;width:37px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #spinCar{top:max(5px,env(safe-area-inset-top))}
+}
+@media(max-height:660px) and (orientation:portrait),(max-height:375px){
+ #orbitHint{display:none}
+}
+#render3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#loading{background:#10132a;gap:8px;flex-direction:column}
+body[data-mode=staging] #loading{pointer-events:none;background:linear-gradient(140deg,#10132ae8,#11182bb5)}
+#loadingtext{font-size:14px;letter-spacing:.13em;line-height:1.8}
+#loading:after{content:"";width:128px;height:2px;background:linear-gradient(90deg,#ff5a3100,#ff7444,#ff5a3100) no-repeat center/50% 100%,#7278ac44;animation:load-bar 1s linear infinite alternate}
+@keyframes load-bar{from{background-position:-80% 50%}to{background-position:180% 50%}}
+#utility #tempoButton{line-height:1;font-family:inherit;font-weight:750;font-style:normal;font-size:15px;letter-spacing:.02em}
+#utility #tempoButton svg{color:#ff9464}
+#how small{display:block;font-size:13px;margin:6px 0;color:#d6dcf6}
+#how p{margin-bottom:10px}
+:is([data-mode=tempo],[data-mode=pause]) #overlay{background:#090d21b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+:is([data-mode=tempo],[data-mode=pause]) #overlay .panel{display:block;width:min(430px,91vw);padding:5px 0}
+:is([data-mode=tempo],[data-mode=pause]) #heading{font-weight:900;font-size:clamp(24px,4vh,33px);margin:0 0 18px;letter-spacing:.13em}
+#tabs{display:flex;border-bottom:1px solid #d9dcff47;margin:0 0 16px}
+#tabs button{flex:1;background:none;color:#c2cbe2;padding:10px 0 12px;font-size:16px;letter-spacing:.1em;font-weight:750;position:relative}
+#tabs button[aria-pressed=true]{color:#fff}
+#tabs [aria-pressed=true]:after{content:"";height:3px;position:absolute;inset:auto 0 -2px;background:#ff7549;box-shadow:0 1px 10px #ef5b3555}
+:is([data-mode=tempo],[data-mode=pause]) #overlay #settings{display:block;min-height:258px;margin:0 0 18px;border:none;padding:0}
+#settings :is(#steering,#pace,#display,#mixer){display:block;width:100%;margin:0}
+#settings .configLine{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;margin:0 0 7px;min-height:43px}
+#settings .configLine>span,#settings label{font-weight:700;font-size:15px;white-space:nowrap}
+#settings .configLine>div{display:flex;align-items:center;gap:4px;margin:0}
+#settings .configLine button{min-height:37px;min-width:53px;line-height:1.15;text-align:center;padding:6px 13px;border-radius:6px;background:#141a3387;border:1px solid #a6afd749;font-weight:700;font-size:14px;white-space:nowrap}
+#settings .configLine button[aria-pressed=true]{color:white;border-color:#ff8359;background:#eb5028}
+#settings .configLine button:enabled:hover{filter:brightness(1.25)}
+#settings .configLine button:disabled{cursor:default;opacity:.58}
+#settings .configLine #assist button{min-width:79px}
+#settings .configLine .switch{display:flex;align-items:center;justify-content:space-between;gap:9px;background:#181e37;border-color:#afbfff5e;color:#dde6ff}
+#settings .configLine .switch:after{content:"";width:8px;height:8px;border-radius:50%;background:#848ba1}
+#settings .configLine .switch[aria-pressed=true]{color:#90ffed;border-color:#76fdea66;background:#143236ae}
+#settings .configLine .switch[aria-pressed=true]:after{background:#8dffed;box-shadow:0 0 10px #35e7dd99}
+#settings #resetInput{border:none;padding:0;background:transparent;color:#fda87b;font-weight:650;font-size:13px}
+#settings p,#settings small{display:block;text-align:left;color:#cdd7ec;font-size:13px;line-height:1.55;letter-spacing:.01em}
+#settings p{margin:0 0 15px}
+#settings #visualNote{min-height:2.5em}
+#settings #pace label{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+#settings #pace label span{display:block}
+#settings #pace #rateReadout{font-size:26px}
+#settings #pace #comparison{display:flex;justify-content:space-around;margin:16px 0 0}
+#settings #pace #presets{display:flex}
+#settings #mixer{padding-top:10px}
+#settings #sense{margin:2px 0}
+#settings #percent{color:#ff9967}
+:is([data-mode=tempo],[data-mode=pause]) #overlay #primary{margin:0 auto;height:50px}
+:is([data-mode=tempo],[data-mode=pause]) .smallButtons{margin-top:8px}
+#time.countdown{color:#ffdf90}
+#time.countdown.critical{color:#ff7759}
+#overtake{position:absolute;top:calc(var(--top) + 55px);right:max(var(--edge),env(safe-area-inset-right));background:#0e142acd;border:1px solid #ffbd6390;border-radius:6px;display:flex;align-items:center;gap:7px;padding:7px 10px;font-weight:800;font-size:14px}
+#overtake svg{width:22px;color:#ffc363;stroke-width:3}
+#overtake.close{background:#ef572dec;border-color:#ffbd83}
+#hud:has(#overtake:not([hidden])) #cameraName{display:none}
+#feedback:is([data-kind=pass],[data-kind=nearpass],[data-kind=scrape]){font:900 clamp(17px,3.6vh,30px)/1.15 sans-serif;text-shadow:0 2px 5px #031b2f;color:#93ffea}
+#feedback[data-kind=scrape]{color:#ff9c78}
+@media(max-width:580px){
+ #overtake{top:calc(var(--top) + 53px);right:12px;font-size:12px;display:grid;justify-items:center;padding:5px 7px;gap:3px}
+ #overtake svg{width:19px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #overtake{top:calc(var(--top) + 45px);font-size:12px;padding:5px 8px}
+}
+#cameraName,#callout{position:absolute;font-size:15px;background:#0e1532c9;border:1px solid #e5efff55;letter-spacing:.05em;padding:6px 12px;border-radius:6px;white-space:nowrap}
+#cameraName{top:calc(var(--top) + 55px);right:max(var(--edge),env(safe-area-inset-right))}
+#callout{left:50%;top:calc(var(--top) + clamp(86px,8vh + 51px,139px));transform:translateX(-50%);color:#ffcd83}
+#callout[data-act=brake]{background:#dc3524ed;color:white;border-color:#ff9277;font-size:17px;letter-spacing:.12em}
+#callout[data-act=gas]{color:#8effe5;border-color:#8effe56e}
+#feedback[data-kind=wide]{font:900 clamp(18px,3.2vh,30px) sans-serif;color:#ffce6a;text-shadow:0 2px 3px #460b1b}
+#feedback{pointer-events:none}
+#steer{pointer-events:none}
+#wheelDot{position:absolute;width:5px;height:5px;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#8bfff3;box-shadow:0 0 6px #68ffee}
+#thumb{position:absolute;width:calc(var(--travel)*2);height:4px;border-radius:12px;background:#e5f1ff77;box-shadow:0 1px 3px #101729bd;pointer-events:none;transform:translate(-50%,-50%)}
+#thumb:before,#thumb i{content:"";position:absolute;border-radius:100%;left:calc(50% - 5px);top:-3px;width:10px;height:10px;background:#fff9e0}
+#thumb i{left:calc(50% - 15px);top:-13px;background:#ff693693;border:2px solid #ffecc4;width:30px;height:30px}
+#touchTurn,#pedals{position:absolute;display:flex;gap:clamp(7px,1.5vw,14px);bottom:max(12px,env(safe-area-inset-bottom));align-items:end}
+#touchTurn{left:max(var(--edge),env(safe-area-inset-left))}
+#pedals{right:max(var(--edge),env(safe-area-inset-right))}
+#hud{--button:clamp(56px,8.3vw,80px)}
+#hud :is(#touchTurn,#pedals) button{touch-action:none;pointer-events:auto;border-radius:18px;border:1.5px solid #edfbff75;background:#0f163193;box-shadow:inset 0 -4px 8px #e7eeff22;display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--button);height:var(--button);line-height:1.2;font-family:inherit;font-weight:800;font-size:13px;gap:6px;outline:none}
+#hud #touchTurn svg{width:42%;stroke-width:3}
+#hud #pedals button svg{width:28px;height:21px;stroke-width:2}
+#hud #pedals #gas{height:calc(var(--button)*1.25);border-color:#97ffcaab;background:#072e29ae}
+#hud #pedals #gas svg{height:29px}
+#hud #pedals #brake{border-color:#ffab8aa3;background:#4d1d1ca8}
+#hud #pedals #gas.held{background:#137e68ee;color:white;box-shadow:inset 0 0 10px #4cffdfb0}
+#hud #pedals #brake.held{background:#d7432edb;color:white;box-shadow:inset 0 0 10px #ff755aaa}
+#hud #touchTurn button.held{background:#e96132c9;border-color:#ffdfc7}
+.touch #speedometer{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--button) + 15px)}
+.touch.manual #speedometer{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--button)*1.25 + 15px)}
+.touch #tank{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--button) + 13px)}
+.touch #steer{left:50%;width:min(26vw,240px)}
+#hud #nitro{touch-action:none}
+body:is([data-mode=run],[data-mode=ready]) #world{cursor:crosshair}
+@media(max-width:620px){
+ :is([data-mode=run],[data-mode=ready]) #utility :is(#music,#audio){display:none}
+ #cameraName{top:calc(var(--top) + 48px);right:12px;font-size:13px}
+ #callout{top:calc(var(--top) + 112px);font-size:13px;padding:4px 9px}
+ #touchTurn{left:max(3vw,env(safe-area-inset-left))}
+ #pedals{right:max(3vw,env(safe-area-inset-right))}
+ #hud{--button:clamp(48px,15.3vw,68px)}
+ .touch #steer{width:24vw;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 8px)}
+ #hud :is(#touchTurn,#pedals) button{border-radius:15px;font-size:12px;padding:4px;gap:3px}
+ #settings .configLine button{min-width:0;padding-inline:10px}
+ .manual.touch #steerText{font-size:12px}
+}
+@media(max-width:375px){
+ #settings .configLine button{font-size:13px;padding-inline:8px}
+ #settings .configLine>span,#settings label{font-size:14px}
+ #settings .configLine{gap:4px}
+ #settings .configLine>div{gap:3px}
+ #utility #tempoButton{font-size:14px}
+ #hud #pedals #brake svg{width:23px}
+ #hud #pedals #gas svg{height:23px}
+}
+@media(max-width:345px){
+ #settings .configLine button{padding-inline:7px}
+ .touch #steerText{font-size:11px}
+}
+@media(max-height:630px){
+ :is([data-mode=tempo],[data-mode=pause]) #heading{margin-bottom:7px}
+ #tabs{margin-bottom:11px}
+ #tabs button{padding:6px 0 9px}
+ #settings p{margin-bottom:9px}
+ #settings .configLine{min-height:34px}
+ #settings .configLine button{min-height:34px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :is([data-mode=tempo],[data-mode=pause]) #overlay .panel{width:min(780px,93vw);display:grid;grid-template-columns:1.6fr 1fr;column-gap:min(5vw,38px);row-gap:5px;align-items:center;grid-template-rows:auto auto auto auto}
+ :is([data-mode=tempo],[data-mode=pause]) #overlay #heading{grid-area:1/2/3/3;font-size:23px;align-self:end}
+ :is([data-mode=tempo],[data-mode=pause]) #overlay #tabs{grid-area:1/1/2/2;margin:0 0 6px}
+ :is([data-mode=tempo],[data-mode=pause]) #overlay #settings{grid-area:2/1/5/2;min-height:0;margin:0;align-self:start}
+ :is([data-mode=tempo],[data-mode=pause]) #overlay #primary{grid-area:3/2/4/3;width:98%;height:42px}
+ :is([data-mode=tempo],[data-mode=pause]) #overlay .smallButtons{grid-area:4/2/5/3;flex-wrap:wrap;align-self:start;margin:0}
+ #settings .configLine>span,#settings label,#settings .configLine button{font-size:13px}
+ #settings .configLine button{min-height:30px;padding:6px 10px}
+ #settings .configLine{min-height:28px;margin:0 0 4px}
+ #settings p,#settings small{font-size:12px;margin:2px 0 8px;line-height:1.32}
+ #settings #visualNote{min-height:22px}
+ #settings #pace #comparison{margin-top:7px}
+ #settings #resetInput{font-size:12px}
+ #hud{--button:clamp(45px,15.3vh,63px)}
+ #hud :is(#touchTurn,#pedals) button{padding:3px;border-radius:13px;gap:3px;font-size:11px}
+ #hud #pedals #gas svg{height:24px}
+ #hud #pedals #brake svg{width:23px;height:17px}
+ .touch #steer{width:17vw;left:32%;bottom:var(--bottom)}
+ .touch #speedometer{bottom:calc(var(--bottom) + var(--button) + 8px)}
+ .touch.manual #speedometer{bottom:calc(var(--bottom) + var(--button)*1.25 + 8px)}
+ .touch #tank{bottom:calc(var(--bottom) + var(--button) + 8px)}
+ #callout{top:calc(var(--top) + 72px);font-size:13px;padding:4px 8px}
+ #callout[data-act=brake]{font-size:14px}
+ .manual #feedback{top:37%;font-size:21px}
+ #how small{margin:3px;font-size:12px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #settings .configLine button{padding:5px 7px}
+ #settings p,#settings small{margin:0 0 4px}
+ .touch #steer{width:16vw}
+ .touch #steerText{font-size:11px}
+ #hud #touchTurn svg{width:56%}
+}
+@media(prefers-reduced-motion:reduce){
+ #loading:after{animation:none}
+}
+#settings .configLine #openRig{display:flex;align-items:center;gap:8px;padding-inline:10px;color:#cae0ff;border-color:#7591b878;font-size:13px}
+#settings .configLine #openRig[aria-pressed=true]{background:#073c3b;border-color:#65f5d2;color:#a0ffe4}
+#padName{font-size:12px;letter-spacing:.01em}
+#rigStatus{position:absolute;bottom:calc(var(--bottom) + 70px);left:50%;transform:translateX(-50%);border-radius:12px;background:#0c122bc9;border:1px solid #adc7ff40;padding:4px 12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#cbe8ff;max-width:96vw;white-space:nowrap;pointer-events:none}
+#rigStatus.waiting{background:#341819ef;color:#ffd894;border-color:#ffab5677}
+@media(min-width:1040px) and (min-height:541px){
+ body:not(.touch) #rigStatus:not(.waiting){bottom:calc(var(--bottom) + 17px);left:calc(var(--edge) + 154px);transform:none;border-radius:6px;font-size:clamp(11px,1vw,14px);padding:9px 11px}
+}
+@media (max-width:540px){#settings #padName{display:none}#rigStatus{font-size:11px;bottom:99px}#rigStatus.waiting{white-space:normal;text-align:center;width:max-content}}
+@media (max-height:540px){#rigStatus{font-size:11px;bottom:calc(var(--bottom) + 50px)}}
+#hud.inside #steer{display:none}
+#hud.inside #rigStatus.waiting{bottom:31%}
+#hud.inside #rigStatus:not(.waiting){bottom:var(--bottom)}
+@media(max-width:1000px){
+ #hud.inside #rigStatus:not(.waiting){bottom:31%;left:50%;transform:translateX(-50%)}
+}
+@media(max-width:375px){
+ #settings .configLine #angles button{padding-inline:7px}
+}
+#wheelDot.target{z-index:2;top:0;width:11px;height:11px;transform:translate(-50%,-75%) rotate(45deg);border:1px solid #0a474c;border-radius:1px;background:#71fff0}
+#rigStatus.warning{border-color:#ffa067bf;color:#ffe4bf;white-space:normal}
+@media(min-width:1040px) and (min-height:541px){body:not(.touch) #rigStatus.warning:not(.waiting){max-width:calc(47vw - 303px);bottom:calc(var(--bottom) + 7px);line-height:1.55}}
+#reviewLap{color:#93ffe2}
+body[data-mode=finish] .smallButtons{max-width:378px;gap:2px}
+body[data-mode=finish] .smallButtons button{font-size:clamp(13px,2vw,16px)}
+#mirrorRow small{font-size:12px;color:#bbc7df;margin-left:5px}
+/* The paddles take the place of the touch steering meter. The same
+   gestures work while holding the accelerator or brake. */
+#settings .configLine #assist button{padding-inline:12px;min-width:0;white-space:nowrap}
+#shiftCue{position:absolute;bottom:0;left:8%;font:800 clamp(12px,1.35vw,16px)/1.35 system-ui,sans-serif;background:#0d172cac;color:#fff;padding:1px 7px;letter-spacing:.04em;border-radius:4px;white-space:nowrap}
+#shiftKeys{position:absolute;display:flex;gap:5px;align-items:center;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom))}
+#hud #shiftKeys button{display:grid;place-items:center;pointer-events:auto;touch-action:none;padding:0;background:#0d172dc7;border:1.5px solid #edfbff75;border-radius:14px;width:min(12.65vw,54px);height:var(--button);max-height:62px;font:800 23px/1 system-ui,sans-serif;color:white}
+#hud #shiftKeys button:active{background:#ed6227}
+.touch.sequential #steer{display:none}
+.sequential [data-shift=up] :is(#gear,#shiftCue,#gearUp){background:#7cffe5!important;color:#041c2c!important}
+.sequential [data-shift=up] #rev i{background:#74ffda}
+.sequential [data-shift=down] :is(#shiftCue,#gearDown){background:#ffce76!important;color:#351514!important}
+.sequential [data-shift=limit] :is(#gear,#shiftCue,#gearDown){background:#c43320!important;color:#fff!important}
+@media(max-width:540px),(max-height:560px){
+ #settings .configLine #assist button{font-size:13px;padding-inline:7px}
+ #shiftCue{font-size:12px;padding:1px 4px;left:3%}
+}
+@media(max-width:370px){
+ #settings .configLine #assist button{font-size:12px;padding-inline:4px}
+ #shiftCue{padding-inline:2px;font-size:11px;left:0}
+}
+@media(max-height:370px) and (orientation:landscape){
+ #shiftCue{padding-inline:3px;font-size:11px}
+}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ .touch.sequential #shiftKeys{
+   left:calc(max(var(--edge),env(safe-area-inset-left)) + var(--button)*2 + clamp(14px,3vw,28px));
+   right:calc(max(var(--edge),env(safe-area-inset-right)) + var(--button)*2 + clamp(14px,3vw,28px));
+   transform:none;justify-content:space-between;pointer-events:none
+ }
+ .touch.sequential #hud #shiftKeys button{width:min(10vw,var(--button),58px)}
+}
+@media(orientation:landscape) and (max-width:620px) and (min-aspect-ratio:6/5){
+ .touch.sequential #shiftKeys{
+   left:calc(max(3vw,env(safe-area-inset-left)) + var(--button)*2 + clamp(14px,3vw,28px));
+   right:calc(max(3vw,env(safe-area-inset-right)) + var(--button)*2 + clamp(14px,3vw,28px))
+ }
+}

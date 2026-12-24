@@ -1,0 +1,95 @@
+/* The time-trial grid shares the original ticket and medal language. */
+#tourTools,#difficulty{display:flex;align-items:center}
+#tourTools{justify-content:space-between;gap:8px}
+#tourTools #filter{gap:3px}
+#tourTools #filter button{padding:0 clamp(9px,1.05vw,17px)}
+#difficulty{gap:2px;background:#060c2100;border-radius:7px;padding:3px;box-shadow:inset 0 0 0 1px #8992c044}
+#difficulty button{color:#c4c9df;padding:0 clamp(9px,1.05vw,16px);border-radius:5px;min-height:33px;font-size:14px;line-height:1.25;white-space:nowrap}
+#difficulty button[aria-pressed=true]{background:#434567;color:#fff}
+#difficulty button[data-stars=new]{color:#89f6dc}
+#difficulty button:hover{box-shadow:inset 0 0 0 1px #ffffff55}
+#picker .ticket{background:#1b2443}
+#picker .ticket .stamp{position:absolute;top:11px;left:54px;color:#fcf5ed;background:#0b0e24b8;border-left:2px solid #ff8b53;font-size:14px;letter-spacing:.04em;padding:2px 7px 3px;border-radius:1px 4px 4px 1px;line-height:1.35}
+#picker .ticket .trace{width:26%;height:60%}
+#homeStars span{font:700 clamp(14px,1.05vw,17px)/1.25 sans-serif;letter-spacing:.08em;color:#ffede3;text-shadow:0 1px 5px #130c22;margin-left:.55em}
+#targetInfo{white-space:pre-line;line-height:1.5}
+#driftResult{text-align:center;color:#8df9e4;font-size:15px;margin:5px 0;font-weight:700}
+#series{position:absolute;top:4px;left:calc(100% + 7px);font:800 clamp(14px,2vh,18px)/1.1 sans-serif;white-space:nowrap;color:#fff2d9;letter-spacing:.035em;padding:7px 9px;background:#151830db;border-left:3px solid #ffaa43;border-radius:3px}
+#series:is([data-kind=link],[data-kind=carry]){color:#92ffed;border-color:#63ffdc}
+#feedback[data-kind=carry]{font:900 clamp(19px,4vh,34px)/1.2 sans-serif;color:#c4fff3;text-shadow:0 3px #075155,0 0 13px #16b1ae}
+#cue{white-space:nowrap}
+@media(max-width:925px){
+ #tourTools #filter button{padding:0 9px;font-size:15px;min-width:47px}
+ #difficulty button{padding:0 9px}
+}
+@media(max-width:700px){
+ #tourTools{flex-direction:column;align-items:stretch;gap:0;padding:1px 0 12px}
+ #tourTools #filter{height:46px}
+ #tourTools #filter button{min-width:0;padding:0;width:14.28%;height:35px;font-size:14px}
+ #difficulty button{flex:auto;min-height:30px;padding:0 5px}
+ #series{left:calc(100% + 3px);font-size:13px;padding:5px;top:2px}
+}
+@media(max-width:520px){
+ #navigator:has(#series:not([hidden])) #cue{font-size:14px}
+ #navigator #series{top:4px;left:calc(50% + 32px);padding:4px 6px}
+}
+@media(max-height:530px) and (min-width:530px){
+ #tourTools{flex-direction:row;align-items:center;gap:5px;padding:0 0 4px}
+ #tourTools #filter{flex:1;gap:1px;height:46px}
+ #tourTools #filter button{padding:0;min-width:0;font-size:14px;flex:auto}
+ #difficulty button{padding:0 6px;min-height:30px}
+ #picker .ticket .stamp{top:7px;left:42px;font-size:13px}
+ #series{font-size:13px;top:0;padding:5px 7px}
+}
+@media(max-width:359px){
+ #tourTools #filter button,#difficulty button{font-size:13px}
+ #navigator #series{font-size:12px;padding:4px;left:calc(50% + 30px)}
+}
+#settings .engineHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0;min-height:36px;text-align:left}
+#settings .engineHead>div{display:flex;align-items:baseline;gap:10px}
+#settings .engineHead b{font-weight:800;color:#fff3dc;font-size:16px}
+#settings #voiceName{color:#afc0d9;font-size:13px;white-space:nowrap;text-align:left;line-height:1.3}
+#engineTest{min-height:37px;color:#89f5de;line-height:1;background:#0d383b9c;border-radius:7px;border:1px solid #52e7cc70;padding:5px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+#engineTest:disabled{opacity:.51;cursor:default}
+#engineTest[aria-pressed=true]{color:#12182b;background:#88ffe3}
+#settings #voices{display:grid;grid-template-columns:1fr 1.1fr 1.35fr .85fr;gap:5px;margin:0 0 13px}
+#settings #voices button{border:1px solid #8296c157;min-height:39px;font-size:14px;line-height:1.2;padding:6px 2px;border-radius:6px;font-weight:700;background:#10182c9e;white-space:nowrap}
+#settings #voices button[aria-pressed=true]{background:#e94c27;border-color:#ff9164;color:#fff}
+@media(max-width:430px){
+ #settings #voices button,#settings #voiceName{font-size:12px}
+ #settings .engineHead b,#engineTest{font-size:14px}
+ #engineTest{padding-inline:9px}
+ #settings #voices{gap:3px}
+}
+@media(max-width:365px){
+ #settings .engineHead>div{flex-direction:column;gap:1px}
+ #settings #voices{grid-template-columns:1fr 1.12fr 1.45fr .74fr}
+ #settings #voices button{padding-inline:1px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #settings #mixer{padding-top:0}
+ #settings #voices{margin-bottom:5px}
+ #settings #voices button,#settings #engineTest{min-height:31px;font-size:13px}
+ #settings .engineHead{margin-bottom:4px}
+ #settings #mixer .mixrow,#settings #mixer .mixrow button{min-height:35px;height:35px}
+}
+/* The shifter, pedals and wheel warnings always remain available. */
+body:is([data-cluster="1"],[data-cluster="2"]) #hud :is(#timer:not(.essential),#progress,#map,#combo,#zone,#steer,#feedback){display:none!important}
+body:is([data-cluster="1"],[data-cluster="2"]) #timer.essential{scale:.82;transform-origin:top left}
+body:is([data-cluster="1"],[data-cluster="2"]) #timer.essential :is(#time:not(.countdown),#hudRate,#remain){display:none!important}
+body[data-cluster="1"] #speedometer{scale:.8;transform-origin:bottom right}
+body[data-cluster="2"] #hud :is(#navigator,#overtake,#callout){display:none!important}
+body[data-cluster="2"]:not(.sequential) #speedometer{display:none!important}
+body[data-cluster="2"].sequential #speedometer{scale:.73;opacity:.82;transform-origin:bottom right}
+body[data-cluster="2"]:not(.touch) #tank{display:none!important}
+body[data-cluster="2"]:is([data-mode=run],[data-mode=ready]) #utility button:not(#pause):not(#camera){display:none!important}
+body[data-cluster="2"]:is([data-mode=run],[data-mode=ready]) #utility{opacity:.41}
+body[data-cluster="2"]:is([data-mode=run],[data-mode=ready]) #utility:is(:hover,:focus-within){opacity:1}
+body[data-cluster="2"].touch #hud :is(#touchTurn,#pedals,#nitro,#shiftKeys){opacity:.64}
+#settings #instruments button{min-width:0;padding-inline:12px}
+@media(orientation:landscape) and (max-height:420px){
+  #settings #display .configLine{margin-bottom:2px;min-height:29px}
+  #settings #display .configLine button{min-height:29px}
+}
+body[data-mode=pause] #overlay #heading.interrupted{color:#ffe3a6;letter-spacing:.03em;font-size:clamp(16px,3vh,23px)}
+@media(max-height:540px){body[data-mode=pause] #overlay #heading.interrupted{font-size:15px;letter-spacing:0}}

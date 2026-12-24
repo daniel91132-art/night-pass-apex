@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0e122a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>夜峠 NIGHT PASS / APEX ｜ 45 條賽道與無盡挑戰</title>
+<meta name="description" content="穿過台灣雨夜街頭，在山道和海岸連續甩尾。挑戰 45 條賽道或無盡模式，手機、電腦開啟就能玩。">
+<link rel="canonical" href="https://daniel91132-art.github.io/night-pass-apex/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="夜峠 NIGHT PASS / APEX">
+<meta property="og:description" content="穿過台灣雨夜街頭，在山道和海岸連續甩尾。挑戰 45 條賽道或無盡模式，手機、電腦開啟就能玩。">
+<meta property="og:url" content="https://daniel91132-art.github.io/night-pass-apex/">
+<meta property="og:image" content="https://daniel91132-art.github.io/night-pass-apex/art/dadaocheng.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="珍珠白 K3 在大稻埕雨夜的街道上甩尾">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://daniel91132-art.github.io/night-pass-apex/art/dadaocheng.jpg">
+<link rel="preload" href="./art/logo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css?v=8"><link rel="stylesheet" href="./apex.css?v=6"><link rel="stylesheet" href="./drive.css?v=12"><link rel="stylesheet" href="./stage.css?v=9">
+<script defer src="./game.js?v=19"></script>
+</head>
+<body data-mode="load">
+<main>
+ <canvas id="render3d" aria-hidden="true" hidden></canvas>
+ <canvas id="world" aria-label="霧嶺山道，左右滑動轉向"></canvas>
+ <section id="menu" hidden>
+  <div id="lockup">
+   <h1 aria-label="夜峠 NIGHT PASS"><span>NIGHT</span><span>PASS<i>夜<br>峠</i></span></h1><div id="edition"><i></i>APEX<i></i></div>
+   <div id="route"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 20 12 3l6 9 4-6 7 14Z M8 10l4 2 3-4"/></svg><b id="routeName">霧嶺山道</b><span id="length">2.68 KM</span><em></em><span id="bends">24 彎</span></div>
+   <div id="homeStars" class="rating" aria-label="難度 3 星"></div>
+  </div>
+  <div id="launch">
+   <div id="personal" hidden><span id="bestLabel">個人最佳</span> <b id="record"></b></div>
+   <button id="target" aria-label="選擇追影對手"><svg viewBox="0 0 24 24"><path d="M4 21V3c6-4 10 4 16 0v11c-6 4-10-4-16 0"/><path stroke-width="4" stroke-dasharray="4 4" d="M5 6l14 2M8 10l12 2"/></svg><span id="opponent"></span><b id="goal"></b><svg viewBox="0 0 16 12"><path d="M2 3l6 6 6-6"/></svg></button>
+   <button class="go" id="start"><span class="triangle"></span><strong id="startText">開始追影</strong><i></i></button>
+   <div id="choose">
+    <button id="selectFixed"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></svg>選擇賽道</button>
+    <button id="selectEndless"><svg viewBox="0 0 26 24"><path d="M13 12C9 5 6 5 3.4 7.6c-3 3-2 10 2.6 10C12 17.6 14 6.4 20 6.4c5 0 6 7 2.6 10C20 19 17 19 13 12Z"/></svg>無盡模式</button>
+   </div>
+   <div id="tip"><span class="dragIcon">↔</span><span id="controlText">左右滑動轉向，反向滑動回正</span></div>
+  </div>
+ <button id="carBadge" aria-label="前往車庫"><i></i><strong></strong><span></span></button>
+ </section>
+ <section id="showroom" aria-label="車庫" hidden>
+  <div id="bay">
+   <canvas id="studio" aria-hidden="true"></canvas>
+   <div id="bayHead">
+    <b><i></i>車庫</b>
+    <button id="leaveBay" aria-label="關閉車庫"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+   </div>
+   <div id="carInfo" aria-live="polite"><strong id="carName"></strong><b id="carKind"></b></div>
+   <div id="orbitHint" hidden>拖曳旋轉　·　縮放看細節</div>
+   <button id="spinCar" hidden aria-label="自動旋轉車身" aria-pressed="false">
+     <svg viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 0 .2 4M19 4v6h-6"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke-width="1.2"/></svg>
+   </button>
+   <button id="viewToggle" aria-label="切換車輛視角"><svg viewBox="0 0 24 24"><path d="M6 17C-2 14 1 7 12 7s14 7 6 10M10 14l4 4-4 4M14 18l-6-1"/></svg><span>看車尾</span></button>
+   <span id="previewStatus" role="status"></span>
+  </div>
+  <div id="spec">
+   <div id="configuration">
+    <div class="bayLabel"><b>車款</b><span>全車系性能與操控相同</span></div>
+    <div id="models" role="group" aria-label="車款"></div>
+    <div class="bayLabel"><b>車色</b><strong id="colorName" aria-live="polite"></strong></div>
+    <div id="paints" role="group" aria-label="車色"></div>
+    <button id="useCar" class="go"><strong>確認選用</strong></button>
+   </div>
+  </div>
+ </section>
+ <section id="picker" aria-label="選擇賽道" hidden>
+  <header>
+    <div class="tabline"><div id="modes">
+     <button id="timeTrial">計時賽<span>45</span></button>
+     <button id="infinite">無盡模式<span>∞</span></button>
+    </div>
+    <button id="dismiss" aria-label="關閉賽道選單"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="tourTools"><div id="filter" role="group" aria-label="賽道類型"></div>
+     <div id="difficulty" role="group" aria-label="計時賽篩選">
+      <button data-stars="0">不限</button><button data-stars="new">新賽道</button><button data-stars="4">4 星以上</button><button data-stars="5">5 星</button>
+     </div>
+    </div>
+    <div id="levels" hidden><span>難度</span><div id="starChoice"></div><b id="levelName"></b></div>
+  </header>
+  <div id="scroller"><div id="inventory"></div></div>
+ </section>
+ <div id="hud" hidden>
+  <div id="rigStatus" hidden></div>
+  <div id="progress"><div></div><i id="ghostPin"></i></div>
+  <div id="timer"><span id="time">00:00.00</span><span id="hudRate" hidden></span><div id="remain"></div><div id="gap"><span id="rivalLabel"></span> <b id="delta"></b></div></div>
+  <canvas id="map" width="320" height="360"></canvas>
+  <div id="navigator"><svg viewBox="0 0 64 60"><path id="arrow" d="M15 54V30Q15 16 29 16H53M41 4l12 12-12 12"/></svg><span id="cue"></span><div id="turnBar"><i></i></div><div id="series" hidden></div></div>
+  <div id="zone" hidden></div>
+  <div id="feedback"></div>
+  <div id="callout" hidden></div>
+  <div id="overtake" hidden><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 21V12Q3 6 10 6H28M22 1l6 5-6 5"/></svg><span></span></div>
+  <div id="cameraName" hidden></div>
+  <div id="thumb" hidden><i></i></div>
+  <div id="touchTurn" hidden>
+    <button id="toLeft" aria-label="左轉"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+    <button id="toRight" aria-label="右轉"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+  <div id="pedals" hidden>
+    <button id="brake" aria-label="煞車"><svg viewBox="0 0 30 20"><rect x="2" y="2" width="26" height="16" rx="3"/><path d="M8 7v6m7-6v6m7-6v6"/></svg>煞車</button>
+    <button id="gas" aria-label="油門"><svg viewBox="0 0 20 30"><rect x="2" y="2" width="16" height="26" rx="3"/><path d="M8 8v14m4-14v14"/></svg>油門</button>
+  </div>
+  <div id="shiftKeys" hidden><button id="gearDown" aria-label="退檔">−</button><button id="gearUp" aria-label="升檔">＋</button></div>
+  <div id="speedometer"><div id="rev"><i></i></div><div><span id="gear">1</span><b id="velocity">0</b></div><span id="shiftCue" hidden>手排</span><span class="km">KM/H</span></div>
+  <div id="steer"><div id="rail"><i id="fill"></i><i id="wheelDot"></i><b id="needle"></b></div><div id="steerText"></div></div>
+  <div id="count"></div>
+  <div id="tank">
+   <div id="combo"></div>
+   <button id="nitro" aria-label="使用氮氣" type="button">
+    <svg viewBox="0 0 30 38"><path d="M18 1 3 21h10l-3 16 17-22H16z"/></svg>
+    <span><strong>NITRO</strong><small id="tankText"></small></span><i></i>
+   </button>
+  </div>
+ </div>
+ <nav id="utility" hidden>
+  <button id="garageOpen" hidden><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 11l3-6h14l3 6v7H3zm0 0h20M6 14.5h3m8 0h3M5 18v2m16-2v2M3 10 1 9m22 1 2-1"/></svg>車庫</button>
+  <button id="tempoButton" aria-label="駕駛設定" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span id="homeRate">設定</span></button>
+  <button id="camera" aria-label="切換視角" hidden><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <button id="music" aria-label="關閉音樂"><svg viewBox="0 0 24 24"><path d="M8.5 17.5V6L20 3.5V15M8.5 9.5 20 7"/><ellipse cx="5.6" cy="17.7" rx="2.9" ry="2.4"/><ellipse cx="17.1" cy="15.2" rx="2.9" ry="2.4"/><path id="slash" d=""/></svg></button>
+  <button id="audio" aria-label="關閉音效"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path id="waves" d="M16 8.5q3.5 3.5 0 7M19 5q6 7 0 14"/></svg></button>
+  <button id="help" aria-label="操作說明"><svg viewBox="0 0 24 24"><path d="M8 8.1a4 4 0 1 1 6.4 3.2C13 12.3 12 12.6 12 14"/><circle fill="currentColor" stroke="none" cx="12" cy="18.5" r="1.35"/></svg></button>
+  <button id="pause" aria-label="暫停" hidden><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
+ </nav>
+ <section id="overlay" hidden>
+  <div class="panel">
+    <h2 id="heading"></h2>
+    <div id="targets" hidden>
+     <p id="targetInfo"></p>
+     <div id="tierList"></div>
+     <p id="collection"></p>
+    </div>
+    <div id="how" hidden>
+     <p><b>01</b><span>自動加減速。按住畫面左側或右側轉向，放開回正。也可以從中央往兩側拖曳，微調轉角。</span></p>
+     <p><b>02</b><span>看到「左轉」或「右轉」就入彎。一般彎在青色箭頭附近回正，順利出彎就能噴氣加速。</span></p>
+     <p><b>03</b><span>每次噴氣可累積 1 格氮氣，集滿 3 格後在直線上輕觸 NITRO 或按 Shift，衝刺 1.6 秒。</span></p>
+     <p><b>04</b><span>「同向」彎可分次回正多噴，或持續轉向長拖飄。長拖的最後一彎自動接噴，能保持轉角或直接反打。</span></p>
+     <p><b>05</b><span>追影賽以完賽時間決定獎牌。無盡可自由巡航、挑戰耐久或限時超車。超車時，依照提示選擇空出來的一側。</span></p>
+     <small>鍵盤　← → 或 A、D 轉向，W 油門，S 煞車，C 視角，H 儀表，空白鍵暫停。</small>
+     <small>手把　左搖桿轉向，RT 油門，LT 煞車，A 氮氣，Y 視角，選單鍵暫停。</small>
+     <small>六速手排　Q 退檔、E 升檔，手把用 LB、RB。方向盤可在「設定 → 操控 → 方向盤與踏板」校正踏板和指定撥片。</small>
+    </div>
+    <div id="results" hidden>
+     <div id="award"></div><div id="lap"></div><div id="margin"></div><strong id="best"></strong><div id="elapsed" hidden></div><div id="realTime" hidden></div>
+     <div id="driftResult" hidden></div><div id="stats"><div><b id="clears"></b>出彎加速</div><div><b id="streak"></b>最長連段</div><div><b id="hits"></b>碰撞</div><div><b id="top"></b>最高時速</div></div>
+    </div>
+    <button id="nextTier" hidden></button>
+    <div id="tabs" role="group" aria-label="駕駛設定" hidden>
+      <button data-panel="steering">操控</button><button data-panel="display">畫面</button><button data-panel="pace">倍速</button><button data-panel="mixer">音訊</button>
+    </div>
+    <div id="settings" hidden>
+    <div id="mixer" hidden>
+     <div class="engineHead">
+       <div><b>引擎聲浪</b><small id="voiceName"></small></div>
+       <button id="engineTest" aria-pressed="false">▶ 試聽</button>
+     </div>
+     <div id="voices" role="group" aria-label="引擎聲浪"></div>
+     <div class="trackline">
+      <div class="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><strong id="trackTitle"></strong><small id="genre"></small></div></div>
+      <button id="nextSong">下一首<svg viewBox="0 0 24 24"><path d="M5 5 16 12 5 19Z" fill="currentColor"/><path d="M19 5v14"/></svg></button>
+     </div>
+     <div class="mixrow">
+      <button id="fxToggle" aria-label="音效">音效</button>
+      <input id="fxLevel" aria-label="音效音量" type="range" min="0" max="100" step="1">
+      <output id="fxValue" for="fxLevel"></output>
+     </div>
+     <div class="mixrow">
+      <button id="bgToggle" aria-label="音樂">音樂</button>
+      <input id="bgLevel" aria-label="音樂音量" type="range" min="0" max="100" step="1">
+      <output id="bgValue" for="bgLevel"></output>
+     </div>
+    </div>
+     <div id="display" hidden>
+       <div class="configLine"><span>畫質</span><div id="quality">
+         <button>自動</button><button>精緻</button><button>流暢</button><button>經典 2D</button>
+       </div></div>
+       <p id="visualNote"></p>
+       <div class="configLine"><span>視角</span><div id="angles"><button>追車</button><button>遠景</button><button>車頭</button><button>座艙</button></div></div>
+       <div class="configLine"><span>光線與天氣</span><div id="skyChoice"><button>原景</button><button>月夜</button><button>夜雨</button></div></div>
+       <div class="configLine" id="mirrorRow" hidden><span>座艙後視鏡 <small>寬螢幕</small></span><button id="mirror" class="switch" aria-label="座艙後視鏡"></button></div>
+       <div class="configLine"><span>儀表 <small>H</small></span><div id="instruments" role="group" aria-label="駕駛儀表"><button>完整</button><button>精簡</button><button title="收起儀表、追影車及路面提示，保留手機按鍵">沉浸</button></div></div>
+       <div class="configLine"><span>路面導引</span><button id="guide" class="switch" aria-label="路面導引"></button></div>
+       <div class="configLine"><span>減少晃動</span><button id="steady" class="switch" aria-label="減少晃動"></button></div>
+     </div>
+     <div id="pace" hidden>
+      <label for="rate"><span>畫面速度</span><output id="rateReadout" for="rate"></output></label>
+      <input id="rate" type="range" min="0.75" max="2" step="0.05" value="1" aria-label="畫面速度" aria-describedby="rule">
+      <div id="presets" role="group" aria-label="常用倍速">
+       <button data-rate="0.75">0.75×</button><button data-rate="1">1×</button><button data-rate="1.25">1.25×</button><button data-rate="1.5">1.5×</button><button data-rate="2">2×</button>
+      </div>
+      <div id="rule">倍速同步調整計時，紀錄採用賽道時間。</div>
+      <div id="comparison">
+       <div><span id="baseLabel"></span><strong id="baseTime"></strong></div>
+       <div><span>預估實際用時</span><strong id="estimate"></strong></div>
+      </div>
+     </div>
+     <div id="steering" hidden>
+       <div class="configLine"><span>駕駛</span><div id="assist"><button id="auto">自動油門</button><button id="manual">手動油門</button><button id="sequential">六速手排</button></div></div>
+       <p id="pedalNote"></p>
+       <div class="configLine"><span>觸控轉向</span><div id="touchMode"><button id="spring">點按</button><button id="analog">拖曳</button><button id="sticky">定位</button></div></div>
+       <p id="touchNote"></p>
+       <label for="sense">轉向靈敏度 <output id="percent"></output></label>
+       <input id="sense" type="range" min="70" max="140" value="100" step="5">
+       <div class="configLine"><button id="openRig" aria-haspopup="dialog">方向盤與踏板</button><small id="padName">支援標準遊戲手把</small><button id="resetInput">恢復預設</button></div>
+     </div>
+    </div>
+    <button id="primary" class="go"><strong>繼續</strong></button>
+    <div class="smallButtons"><button id="reviewLap" hidden>重播與練習</button><button id="endRun" hidden>結算里程</button><button id="other" hidden>換賽道</button><button id="restart">重新開始</button><button id="back">回主畫面</button></div>
+  </div>
+ </section>
+ <div id="loading">NIGHT PASS <span id="loadingtext">載入中</span></div>
+</main>
+</body></html>

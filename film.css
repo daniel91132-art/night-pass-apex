@@ -1,0 +1,132 @@
+#film{--edge:clamp(15px,3vw,60px);--glass:#0a1126d9;--line:#a9c4e45e;--bright:#89ffe3;position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(var(--top,20px),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) max(var(--bottom,20px),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));color:#fff7ed;text-shadow:1px 2px 5px #05091e;user-select:none;touch-action:none}
+#film[hidden]{display:none}
+#film.clean>*{display:none}
+#film header,#film .clipTitle,#film .clipTools,#film .clipData,#film .clipActions,#film .clipIndex{display:flex;align-items:center;gap:10px}
+#film header{width:100%;justify-content:space-between;flex:none}
+.clipTitle b{display:block;background:#ed4a21;transform:skew(-11deg);border-radius:3px;font-size:14px;font-weight:850;padding:5px 11px;box-shadow:0 4px 15px #09082439}
+.clipTitle strong{font-size:clamp(15px,1.38vw,22px)}
+#film button{display:flex;align-items:center;justify-content:center;height:43px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;color:white;font:inherit;font-weight:740;background:#222f4dba;gap:9px;cursor:pointer}
+#film .clipTools button{background:var(--glass);height:44px;border-radius:26px;padding-inline:10px}
+#film #clipView{padding-inline:15px}
+#film svg{width:21px;height:21px}
+#film button:hover{filter:brightness(1.24)}
+#film button:disabled{opacity:.4;cursor:default}
+#film .clipReport{position:absolute;left:max(var(--edge),env(safe-area-inset-left));top:calc(var(--top,20px) + 55px);display:flex;flex-direction:column;gap:5px;align-items:flex-start;background:linear-gradient(90deg,#090f23b5,#080f2355 80%,transparent);border-left:3px solid #a5b4d4;border-radius:2px;padding:8px 22px 9px 12px;pointer-events:none}
+.clipReport strong{font-size:clamp(15px,1.35vw,21px)}
+.clipReport strong[data-tone=ok]{color:var(--bright)}
+.clipReport strong[data-tone=hit]{color:#ffaf98}
+.clipReport strong[data-tone=miss]{color:#ffdb92}
+.clipReport span{font-size:14px;font-weight:640}
+#film .clipPanel{width:min(100%,972px);flex:none;border:1px solid var(--line);background:linear-gradient(105deg,#101a35ed,#0a1126d6);border-radius:16px;padding:12px 17px 14px;box-shadow:0 13px 44px #02081b54;backdrop-filter:blur(14px)}
+#film .clipData{gap:clamp(12px,3vw,34px);font-weight:700;min-height:37px}
+.clipSpeed{font:italic 900 14px Logo;min-width:120px}
+.clipSpeed strong{font-size:32px;margin-right:4px}
+.clipInput{width:clamp(84px,13vw,126px);position:relative;color:#e3edff;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:5px;font-variant-numeric:tabular-nums;padding-bottom:6px}
+.clipInput i{position:absolute;bottom:0;left:0;right:0;height:3px;background:#c6d6ff38;border-radius:2px}
+.clipInput i:after{content:"";display:block;height:100%;width:var(--amount);background:#6efbce}
+.clipInput:nth-child(2) i:after{position:absolute;left:var(--left);width:calc(var(--amount)*.5);height:100%;background:#ffa348;margin-inline:0}
+.clipInput:nth-child(2) i{background:linear-gradient(90deg,#dce8ff33 49%,white 49.3% 50.7%,#dce8ff33 51%)}
+.clipInput:nth-child(4) i:after{background:#ff6549}
+.clipClock{margin-left:auto;font-family:Gauge,sans-serif;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clipClock span{opacity:.68}
+#film .clipRail{position:relative;height:37px;margin:2px 2px 5px}
+#film .clipLaps{pointer-events:none;position:absolute;inset:2px 8px auto;height:6px}
+.clipLaps i{display:block;position:absolute;top:1px;height:5px;border-radius:1px;opacity:.75}
+.clipLaps i.current{opacity:1;outline:1px solid white;outline-offset:2px}
+.clipLaps .ok{background:#58ecca}.clipLaps .hit{background:#ff583b}.clipLaps .miss{background:#ffcc86}
+#clipTime{appearance:none;position:absolute;inset:3px 0 0;width:100%;height:34px;margin:0;cursor:pointer;touch-action:none;background:linear-gradient(90deg,#ebf4ff var(--progress),#879abd7a var(--progress)) center/100% 4px no-repeat}
+#clipTime::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:2px solid white;border-radius:50%;background:#ff5628;box-shadow:0 0 8px #f54c2780}
+#clipTime::-moz-range-thumb{width:13px;height:13px;border:2px solid white;border-radius:50%;background:#ff5628}
+#film .clipActions{position:relative}
+#film #clipRate{min-width:72px;font-variant-numeric:tabular-nums}
+#film #clipToggle{background:#fff7ed;color:#16213a;padding:0 18px}
+#film #clipPractice{background:#ff5429;border-color:#ff8250;padding:0 22px;margin-left:auto}
+#film .clipIndex{position:absolute;left:50%;transform:translateX(-50%)}
+#film .clipIndex span{min-width:70px;text-align:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+#film .clipIndex button{padding-inline:7px}
+@media(max-height:640px),(max-width:760px){
+ #film{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ #film .clipPanel{padding:7px 12px 9px;border-radius:12px}
+ #film button,#film #clipToggle,#film .clipTools button{height:36px;min-width:38px;padding:0 9px;font-size:13px}
+ #film .clipReport{top:max(57px,calc(env(safe-area-inset-top) + 42px));padding:4px 9px;gap:2px}
+ #film .clipReport strong{font-size:14px}
+ #film .clipReport span{font-size:12px}
+ #film .clipRail{height:32px;margin:0}
+ #film .clipData{min-height:27px;gap:12px}
+ .clipInput{font-size:12px}
+ .clipSpeed{min-width:79px;font-size:10px}.clipSpeed strong{font-size:21px}
+ .clipClock{font-size:15px}
+ #film .clipActions,#film .clipIndex,#film .clipTools{gap:6px}
+ #film .clipIndex span{min-width:54px;font-size:14px}
+ #film #clipRate{min-width:50px;padding:0 5px}
+}
+@media(max-width:630px){
+ .clipClock span,.clipSpeed{display:none}
+ #film .clipData .clipInput{flex:1}
+ #film .clipIndex button{min-width:32px;padding:0 4px}
+ #film #clipPractice{padding-inline:10px}
+ #film .clipIndex{position:static;transform:none;margin:auto}
+ #film #clipPractice{margin:0}
+ #film .clipTitle{gap:6px}
+ .clipTitle b{font-size:12px;padding:4px 8px}
+ #film #clipView{padding-inline:8px}
+}
+@media(max-width:430px){
+ #film{--edge:10px}
+ #film .clipPanel{padding:8px}
+ #film .clipActions,#film .clipIndex,#film .clipData{gap:4px}
+ #film .clipInput{font-size:11px;gap:3px}
+ #film .clipIndex span{min-width:42px;font-size:12px}
+ #film .clipClock{font-size:13px}
+ #film .clipTitle strong{font-size:13px;max-width:92px;line-height:1.1}
+ #film .clipReport{max-width:90vw}
+ #film .clipIndex button{min-width:24px}
+ #film #clipRate{min-width:44px}
+ #film #clipPractice{padding-inline:6px;font-size:12px}
+ #film button,#film #clipToggle,#film .clipTools button{min-width:32px;padding-inline:6px}
+}
+@media(max-height:430px){
+ #film .clipReport span{display:none}
+ #film .clipTitle strong{font-size:14px}
+ #film .clipData{position:absolute;left:4px;top:-32px;border-radius:7px;padding:2px 7px;background:var(--glass);right:4px}
+ #film .clipPanel{position:relative;padding-block:4px 6px}
+}
+@media(max-width:630px){
+ #film .clipData{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:9px}
+ #film .clipSpeed{display:flex;flex-direction:column;align-items:center;min-width:37px;font-size:9px}
+ #film .clipSpeed strong{margin:0;font-size:18px}
+ #film .clipInput{width:auto;flex-direction:column;gap:1px;padding-bottom:5px}
+ #film .clipInput span{font-size:10px;opacity:.82}
+ #film .clipClock{font-size:14px}
+}
+@media(max-width:358px){
+ #film .clipData{gap:5px}
+ #film .clipInput b{font-size:10px}
+ #film .clipTools button,#film #clipView{font-size:12px}
+}
+#film .photoReady{position:absolute;top:calc(var(--top,20px) + 55px);right:var(--edge);font-size:13px;font-weight:700;background:var(--glass);color:var(--bright);border:1px solid var(--line);padding:10px 14px;text-decoration:none;border-radius:9px}
+@media(max-width:630px){
+ #film .photoReady{top:120px}
+}
+@media(max-width:380px){
+ #film .clipTitle{gap:4px}
+ #film .clipTitle strong{max-width:67px}
+ #film .clipTools{gap:3px}
+ #film .clipTools button{padding-inline:5px;gap:4px}
+ #film .clipTools svg{width:18px}
+}
+@media(max-height:345px){
+ #film .clipReport{top:52px}
+ #film .clipPanel{padding:0 8px 4px}
+ #film .clipData{top:-28px;padding-block:0;min-height:24px}
+ #film .clipInput span{display:none}
+ #film .clipSpeed{flex-direction:row;gap:2px}
+}
+#film #clipGroup{display:block;margin-top:4px;pointer-events:auto;white-space:nowrap;font-size:14px;line-height:1.25;min-height:35px;color:#94ffe5;border:1px solid #6de6d87a;border-radius:7px;background:#052c30e6;padding:8px 13px}
+#film #clipGroup[hidden]{display:none}
+#film #clipGroup:focus-visible,#film #clipGroup:hover{color:#fff;border-color:#82f7df}
+#film.clean #clipGroup{pointer-events:none}
+@media(max-width:520px),(max-height:470px){
+ #film #clipGroup{font-size:12px;min-height:32px;padding:6px 8px}
+ #film .clipReport:has(#clipGroup:not([hidden])) span{display:block;font-size:12px}
+}

@@ -1,0 +1,148 @@
+#wheelSetup{color:#fff7eb;background:#10152b;border:1px solid #43526e;border-radius:17px;padding:0;width:min(95vw,930px);max-height:94dvh;max-width:96vw;overscroll-behavior:contain;overflow:hidden;box-shadow:0 25px 100px #0006;--rim:#929fbd4d;--mint:#8bffdf;--accent:#ff885b;--orange:#ed542b}
+#wheelSetup::backdrop{background:#030817db;backdrop-filter:blur(14px)}
+.rigBody{display:flex;flex-direction:column;height:min(845px,93dvh)}
+.rigBody :is(header,footer,nav){flex:none}
+.rigBody header,.rigBody .rigFlex,.rigBody .linkLine{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rigBody header{padding:13px 24px 7px}
+.rigBody h2,.rigBody h3,.rigBody h4{margin:0;text-align:left;line-height:1.4}
+.rigBody h2{font-size:clamp(17px,2.7vw,24px);letter-spacing:.08em}
+.rigBody h3{font-size:19px;margin-bottom:11px}
+.rigBody h3:not(:first-child){margin-top:25px;padding-top:19px;border-top:1px solid var(--rim)}
+.rigBody h4{color:#eaf0ff;font-size:14px;font-weight:750;margin:13px 0 6px;overflow-wrap:anywhere}
+.rigBody button,.rigBody select,.rigBody input[type=text]{min-height:36px;border:1px solid var(--rim);border-radius:6px;letter-spacing:.02em;background:#222c47;padding:6px 13px;font:700 14px/1.3 inherit;font-family:inherit;font-weight:700;font-size:14px;color:white}
+.rigBody button:disabled{opacity:.48;cursor:default}
+.rigBody button:enabled:hover{filter:brightness(1.24)}
+.rigBody header button{padding:0;width:36px;line-height:1;min-height:36px;border-radius:50%;font-size:25px}
+.rigBody nav{display:flex;padding:0 24px;gap:18px;border-bottom:1px solid var(--rim)}
+.rigBody nav button{border-radius:0;color:#b6c5e0;padding:12px 6px;background:transparent;border:0;border-bottom:3px solid transparent;font-size:15px}
+.rigBody nav button[aria-pressed=true]{color:white;border-color:#ff7142}
+.rigBody button.hot,.rigBody #arm[aria-pressed=true]{background:#f15c2c;border-color:#fa815a;color:#fff}
+.rigScroll{min-height:0;flex:1;overflow-y:auto;touch-action:pan-y;scrollbar-color:#546285 transparent;padding:18px 24px}
+.rigBody p,.rigBody li{font-size:14px;line-height:1.64;color:#ced9f0;margin:6px 0 11px;overflow-wrap:anywhere}
+.rigBody b{color:var(--mint)}
+.rigBody small{font-size:12px;font-weight:600;color:#b4c5df}
+.rigBody ol,.rigBody ul{padding-left:24px}
+.rigBody a{color:#83eae9;text-underline-offset:3px}
+.rigBody .technical,.rigBody #howConnect,.rigBody #pressHint{color:#afbdd8;font-size:13px}
+#inputs{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+#roles,.inputCard,#rigAxes{min-width:0}
+#inputs .inputCard{padding:13px 15px;border-radius:10px;border:1px solid var(--rim);background:#171e36;margin-bottom:10px;--color:var(--mint)}
+#inputs .inputCard.editing{border-color:#ff8459;background:#242439}
+#inputs .inputCard.steer{--color:#81e6ff}
+#inputs .inputCard.brake{--color:#ff7657}
+#inputs .inputCard.clutch{--color:#c7b5fc}
+#inputs .inputCard b{font-size:16px;letter-spacing:.03em;color:var(--color);font-variant-numeric:tabular-nums;margin-left:auto}
+#inputs .inputCard .rigFlex{gap:8px}
+#inputs .inputCard button{font-size:13px;min-height:30px;padding:4px 10px}
+#inputs .inputCard .detach{font-size:20px;line-height:1;padding:3px 7px;color:#cbd4ea;background:transparent}
+#inputs .origin{font-size:12px;color:#b1bfdc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inputs .inputCard label{display:flex;align-items:center;gap:12px;font-size:12px;color:#d5e1f4;margin-top:5px}
+#inputs .inputCard input[type=range]{margin:0;flex:1;accent-color:var(--color);width:40%;height:23px;touch-action:none}
+#inputs .meter{height:8px;border-radius:3px;overflow:hidden;background:#060c1f;position:relative;min-width:0}
+#inputs .inputCard .meter{margin:9px 0}
+#inputs .meter i{display:block;position:absolute;inset:0 auto 0 0;background:var(--color,#ff835c)}
+#inputs .steer .meter:after,.readAxis .meter:after{content:"";position:absolute;inset:0 auto 0 50%;width:2px;background:#fff8}
+#stepper{padding:15px;background:linear-gradient(136deg,#32304a,#1b243e);border-radius:10px;margin-bottom:18px;border:1px solid #ff805f55;scroll-margin-top:15px}
+#eachStep{color:#ff9b70}
+#cancelStep{background:transparent;border:0;min-height:29px;padding:3px;font-size:13px}
+#task{color:#fff;font-weight:700;font-size:15px}
+#detected{font-size:13px;color:var(--mint);margin:3px 0 6px}
+#chooseAxis{width:100%;font-size:13px}
+#readLevel{margin:5px 0 7px;display:block;width:100%}
+#readings section{border-top:1px solid var(--rim);margin:9px 0}
+#readings .readAxis{display:grid;grid-template-columns:minmax(76px,1.1fr) minmax(60px,2fr) 55px;gap:9px;align-items:center;padding:4px 0;color:#bdcbe6;font-size:12px}
+#readings .readAxis.moving{color:var(--mint);--color:var(--mint)}
+#readings output{font:600 13px Consolas,monospace;text-align:right}
+#usbConnect{font-size:13px;padding:5px 9px}
+#link,#resist{max-width:665px;margin:14px auto}
+#link .linkLine,.forceRow{justify-content:flex-start;background:#18203c;padding:15px;border:1px solid var(--rim);border-radius:11px;flex-wrap:wrap}
+#linkStatus,#forceInfo{color:var(--mint)}
+#pairCode{width:180px;letter-spacing:.13em;user-select:text;-webkit-user-select:text}
+#forceLevel{min-width:76px}
+#arm{margin-left:auto}
+.rigBody footer{border-top:1px solid var(--rim);padding:11px 24px 17px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.rigBody footer p{font-size:13px;margin:0;flex:1}
+.rigBody footer button{min-height:42px;white-space:nowrap}
+@media(max-width:740px){
+ #inputs{grid-template-columns:1fr;gap:12px}
+ #rigAxes{grid-row:1}
+ #readings{max-height:180px;overflow:auto}
+ .rigBody nav{justify-content:space-between;gap:3px;padding:0 10px}
+ .rigBody nav button{font-size:13px;letter-spacing:0;padding:8px 4px}
+ .rigBody header,.rigScroll,.rigBody footer{padding:10px 13px}
+ .rigBody footer{display:block}
+ .rigBody footer p{margin-bottom:6px;font-size:12px}
+ .rigBody footer button{min-height:36px;padding:6px 10px;font-size:13px}
+ #stepper{padding:11px;margin-bottom:10px}
+ .rigBody #readings .readAxis{padding:3px 0}
+ .rigBody .linkLine,.rigBody .forceRow{padding:10px}
+ #arm{margin:0}
+}
+@media(max-height:500px){
+ .rigBody header{position:absolute;right:6px;top:4px;padding:0}
+ .rigBody header h2{display:none}
+ .rigBody header button{width:31px;min-height:31px}
+ .rigBody nav{padding:2px 40px 0 10px;gap:6px}
+ .rigBody nav button{padding:5px 8px}
+ .rigBody footer{padding-top:5px;padding-bottom:5px}
+ #inputs{grid-template-columns:1fr 1.13fr;gap:12px}
+ #rigAxes{grid-row:auto}
+}
+#inputs>div{min-width:0}
+#rotation{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:14px;font-weight:700}
+#rotation small{font-size:12px;font-weight:400}
+#buttons{max-width:680px;margin:auto}
+#bindTip,#buttonTest{color:var(--mint);min-height:24px}
+#buttonTest,#buttonDevice{white-space:pre-line;overflow-wrap:anywhere}
+#buttons .bindRow{display:flex;align-items:center;gap:10px;padding:14px;border-radius:8px;background:#18203c;border:1px solid var(--rim);margin-bottom:11px}
+.bindRow div{flex:1;min-width:0}
+.bindRow small{display:block;overflow-wrap:anywhere;padding-top:4px}
+#buttons .bindRow.selecting{border-color:#ff8259}
+#buttons .bindRow.pressed{background:#165350;border-color:var(--mint)}
+.bindRow button{flex:none}
+@media(max-width:600px){
+ .rigBody nav button span{display:none}
+ #buttons .bindRow{gap:7px;padding:11px}
+ .bindRow button{padding:6px 8px;font-size:13px}
+ .rigBody nav button{padding-inline:4px}
+}
+#wheelSetup #test{max-width:790px;margin:0 auto}
+#test h3{margin:0}
+.checkHead{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:12px 16px;gap:9px;border-radius:11px;background:#202b47}
+.checkProgress{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 14px}
+.checkProgress span{font-size:13px;font-weight:700;color:#a8bbda;border-bottom:2px solid transparent;padding-bottom:3px}
+.checkProgress .next{color:#fff;border-color:#ff8050}
+.checkProgress .ok,.rigBody .checkTask.passed{color:var(--mint)}
+.checkProgress .ok:before{content:"✓ ";}
+.rigBody .checkTask{margin:0;color:#ffe1b7;font-size:17px;font-weight:700}
+.checkInputs{display:flex;justify-content:space-evenly;gap:8px;margin:12px 0}
+.checkInputs>div{flex:1;max-width:240px;min-width:0;text-align:center;color:var(--trace);background:#141e35;border-radius:11px;padding:10px 6px 7px}
+.checkInputs strong{font-size:14px}
+.checkGauge{display:grid;place-items:center;height:clamp(72px,calc(72dvh - 423px),174px);margin:4px 0;grid-template-rows:minmax(0,1fr)}
+.checkGauge svg{height:100%;width:100%;min-height:0;min-width:0;transform-origin:center}
+.checkGauge div{height:91%;width:clamp(24px,42%,62px);position:relative;background:#263453;border-radius:6px;overflow:hidden}
+.checkGauge div:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#0a1426a8 calc(10% - 1px) 10%)}
+.checkGauge i{background:var(--trace);position:absolute;inset:0;transform-origin:bottom;transform:scaleY(0)}
+.checkInputs output{font:italic 800 clamp(15px,4vw,27px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rigTrace{background:#0a1226;border:1px solid var(--rim);border-radius:9px;padding:12px 0;position:relative}
+.rigTrace span{position:absolute;top:7px;left:10px;color:#c1cfe9;font-size:12px}
+#test canvas{display:block;position:static;width:100%;height:clamp(56px,12dvh,104px);pointer-events:none}
+@media(max-width:740px),(max-height:500px){
+ .rigBody .checkTask{font-size:13px}
+ .rigBody .checkHead{padding:10px;gap:7px}
+ .checkInputs{gap:4px;margin:10px 0}
+ .checkInputs>div{padding:7px 2px}
+ .checkInputs strong,.checkProgress span{font-size:12px}
+ .checkProgress{gap:4px 9px}
+ #test .editInput{font-size:12px;padding:4px 6px}
+}
+@media(max-width:440px){
+ .rigBody nav{padding-left:6px;padding-right:6px}
+ .rigBody nav button{font-size:12px;padding-inline:3px}
+ #test .again{font-size:12px;padding:4px 6px}
+ #test .editInput{justify-self:start}
+}
+@media(max-height:500px) and (max-width:440px){
+ .rigBody nav{padding-right:38px;gap:2px}
+ .rigBody nav button{padding-inline:2px}
+}

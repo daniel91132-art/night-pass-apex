@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://daniel91132-art.github.io/night-pass-apex/art/dadaocheng.jpg">
 <link rel="preload" href="./art/logo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css?v=8"><link rel="stylesheet" href="./apex.css?v=6"><link rel="stylesheet" href="./drive.css?v=12"><link rel="stylesheet" href="./stage.css?v=9">
-<script defer src="./game.js?v=19"></script>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css?v=8"><link rel="stylesheet" href="./apex.css?v=6"><link rel="stylesheet" href="./drive.css?v=13"><link rel="stylesheet" href="./stage.css?v=9">
+<script defer src="./game.js?v=20"></script>
 </head>
 <body data-mode="load">
 <main>
@@ -31,7 +31,7 @@
  <canvas id="world" aria-label="霧嶺山道，左右滑動轉向"></canvas>
  <section id="menu" hidden>
   <div id="lockup">
-   <h1 aria-label="夜峠 NIGHT PASS"><span>NIGHT</span><span>PASS<i>夜<br>峠</i></span></h1><div id="edition"><i></i>APEX<i></i></div>
+   <h1 aria-label="夜峠 NIGHT PASS"><span>NIGHT</span><span>PASS<i>夜<br>峠</i></span></h1><div id="edition"><i></i>APEX<i></i><span id="assistBadge" hidden></span></div>
    <div id="route"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M1 20 12 3l6 9 4-6 7 14Z M8 10l4 2 3-4"/></svg><b id="routeName">霧嶺山道</b><span id="length">2.68 KM</span><em></em><span id="bends">24 彎</span></div>
    <div id="homeStars" class="rating" aria-label="難度 3 星"></div>
   </div>
@@ -144,6 +144,7 @@
      <p><b>03</b><span>每次噴氣可累積 1 格氮氣，集滿 3 格後在直線上輕觸 NITRO 或按 Shift，衝刺 1.6 秒。</span></p>
      <p><b>04</b><span>「同向」彎可分次回正多噴，或持續轉向長拖飄。長拖的最後一彎自動接噴，能保持轉角或直接反打。</span></p>
      <p><b>05</b><span>追影賽以完賽時間決定獎牌。無盡可自由巡航、挑戰耐久或限時超車。超車時，依照提示選擇空出來的一側。</span></p>
+     <small>設定 → 輔助　關閉自動跟彎後，回正只會停止轉向。出彎時先對準直線，再放開方向。</small>
      <small>鍵盤　← → 或 A、D 轉向，W 油門，S 煞車，C 視角，H 儀表，空白鍵暫停。</small>
      <small>手把　左搖桿轉向，RT 油門，LT 煞車，A 氮氣，Y 視角，選單鍵暫停。</small>
      <small>六速手排　Q 退檔、E 升檔，手把用 LB、RB。方向盤可在「設定 → 操控 → 方向盤與踏板」校正踏板和指定撥片。</small>
@@ -154,9 +155,23 @@
     </div>
     <button id="nextTier" hidden></button>
     <div id="tabs" role="group" aria-label="駕駛設定" hidden>
-      <button data-panel="steering">操控</button><button data-panel="display">畫面</button><button data-panel="pace">倍速</button><button data-panel="mixer">音訊</button>
+      <button data-panel="steering">操控</button><button data-panel="aids">輔助</button><button data-panel="display">畫面</button><button data-panel="pace">倍速</button><button data-panel="mixer">音訊</button>
     </div>
     <div id="settings" hidden>
+     <div id="aids" hidden>
+       <div class="configLine" id="aidPresets">
+        <span>轉向輔助 <output id="aidCount" aria-live="polite"></output></span>
+        <div><button id="aidsOff">全部關閉</button><button id="aidsOn">全部開啟</button></div>
+       </div>
+       <div id="aidList">
+        <button data-aid="follow" aria-label="自動跟彎"><span>自動跟彎<small>讓車頭隨彎道轉動</small></span><b></b></button>
+        <button data-aid="center" aria-label="道路回中"><span>道路回中<small>偏離路線時往路中央帶回</small></span><b></b></button>
+        <button data-aid="limit" aria-label="過彎修正"><span>過彎修正<small>轉向過多時減少轉角</small></span><b></b></button>
+        <button data-aid="short" aria-label="短行程補償"><span>短行程補償<small>急彎時補足觸控拖曳或搖桿轉角</small></span><b></b></button>
+        <button data-aid="link" aria-label="長拖飄輔助"><span>長拖飄輔助<small>同向連彎間減少過度轉向</small></span><b></b></button>
+       </div>
+       <p id="aidTip"></p>
+     </div>
     <div id="mixer" hidden>
      <div class="engineHead">
        <div><b>引擎聲浪</b><small id="voiceName"></small></div>

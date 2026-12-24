@@ -239,3 +239,45 @@ body[data-mode=finish] .smallButtons button{font-size:clamp(13px,2vw,16px)}
    right:calc(max(3vw,env(safe-area-inset-right)) + var(--button)*2 + clamp(14px,3vw,28px))
  }
 }
+
+#assistBadge{font:800 clamp(12px,1vw,15px)/1.2 system-ui,sans-serif;letter-spacing:.05em;color:#b9fff4;white-space:nowrap;text-shadow:0 1px 4px #080d1a}
+@media(max-width:355px){
+ :is([data-mode=tempo],[data-mode=pause]) #overlay .panel{width:calc(100vw - 32px)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ :is([data-mode=tempo],[data-mode=pause]) #overlay .panel:has(#aids:not([hidden])){grid-template-rows:auto 1fr auto 1fr}
+}
+#edition:has(#assistBadge:not([hidden])) i:last-of-type{width:1.24em}
+#aidCount{color:#9af9ee;font:italic 750 14px/1 system-ui;margin-left:6px}
+#settings #aidPresets button{padding-inline:12px;min-height:36px}
+#aidList{border-block:1px solid #acb7d04d}
+#aidList button{display:flex;width:100%;min-height:55px;align-items:center;justify-content:space-between;text-align:left;color:#fff;padding:6px 2px;background:transparent;font:700 15px/1.35 system-ui,sans-serif;gap:8px}
+#aidList button+button{border-top:1px solid #adbaff21}
+#settings #aidList small{margin:1px 0 0;font-weight:450;line-height:1.35}
+#aidList b{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#ced6e4}
+#aidList b:after{content:'';width:39px;height:22px;border-radius:14px;background:radial-gradient(circle at 11px 50%,#d9dfed 7px,transparent 8px),#4e596f}
+#aidList [aria-pressed=true] b{color:#95fbeb}
+#aidList [aria-pressed=true] b:after{background:radial-gradient(circle at 28px 50%,#082a32 7px,transparent 8px),#77efdb}
+#aids button:focus-visible{outline:2px solid #88fdea;outline-offset:1px}
+@media(hover:hover){#aidList button:hover{background:#bde0ff0e}}
+#settings #aidTip{margin:10px 0 0;color:#f9d2b9}
+@media(max-width:375px){
+ #settings #aidPresets button{padding-inline:6px;font-size:12px}
+ #aidCount{font-size:12px;margin-left:3px}
+ #settings #aidList small{font-size:12px}
+}
+@media(max-height:655px){
+ #aidList button{min-height:47px;padding-block:4px;font-size:14px}
+ #settings #aidTip{margin-top:6px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #aidList button{min-height:clamp(37px,12vh,48px);padding-block:3px;font-size:13px}
+ #settings #aidList small,#settings #aidTip{font-size:12px}
+ #settings #aidPresets button{min-height:32px}
+ #settings #aidPresets{margin-bottom:4px}
+}
+@media(orientation:landscape) and (max-height:365px){
+ #settings #aidList small{font-size:11px;line-height:1.2}
+ #aidList button{line-height:1.1;min-height:36px}
+ #settings #aidTip{font-size:11px;margin-top:4px}
+}

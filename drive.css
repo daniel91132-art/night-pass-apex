@@ -281,3 +281,10 @@ body[data-mode=finish] .smallButtons button{font-size:clamp(13px,2vw,16px)}
  #aidList button{line-height:1.1;min-height:36px}
  #settings #aidTip{font-size:11px;margin-top:4px}
 }
+#privacy{margin:14px 0 16px;padding-top:10px;border-top:1px solid #fff3;font-size:14px;line-height:1.5;color:#ced9f2}
+#privacy>div{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;color:#fff;font-size:16px;font-weight:700}
+#statToggle{min-width:78px;min-height:40px;border-radius:8px;background:#fff1;border:1px solid #ffffff40;font-size:14px;padding:6px 12px}
+#statToggle[aria-pressed=true]{background:#113a3e;border-color:#62ebcf99;color:#88f7e2}
+#statToggle:disabled{cursor:default}
+body[data-mode=how] #overlay{align-items:safe center}
+body[data-mode=how] #overlay .panel{margin-block:auto}

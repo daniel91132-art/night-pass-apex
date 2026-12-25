@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://daniel91132-art.github.io/night-pass-apex/art/dadaocheng.jpg">
 <link rel="preload" href="./art/logo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css?v=8"><link rel="stylesheet" href="./apex.css?v=6"><link rel="stylesheet" href="./drive.css?v=13"><link rel="stylesheet" href="./stage.css?v=9">
-<script defer src="./game.js?v=21"></script>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css?v=8"><link rel="stylesheet" href="./apex.css?v=6"><link rel="stylesheet" href="./drive.css?v=14"><link rel="stylesheet" href="./stage.css?v=9">
+<script defer src="./game.js?v=22"></script>
 </head>
 <body data-mode="load">
 <main>
@@ -127,7 +127,7 @@
   <button id="camera" aria-label="切換視角" hidden><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg></button>
   <button id="music" aria-label="關閉音樂"><svg viewBox="0 0 24 24"><path d="M8.5 17.5V6L20 3.5V15M8.5 9.5 20 7"/><ellipse cx="5.6" cy="17.7" rx="2.9" ry="2.4"/><ellipse cx="17.1" cy="15.2" rx="2.9" ry="2.4"/><path id="slash" d=""/></svg></button>
   <button id="audio" aria-label="關閉音效"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path id="waves" d="M16 8.5q3.5 3.5 0 7M19 5q6 7 0 14"/></svg></button>
-  <button id="help" aria-label="操作說明"><svg viewBox="0 0 24 24"><path d="M8 8.1a4 4 0 1 1 6.4 3.2C13 12.3 12 12.6 12 14"/><circle fill="currentColor" stroke="none" cx="12" cy="18.5" r="1.35"/></svg></button>
+  <button id="help" aria-label="操作說明與統計偏好" title="操作說明與統計偏好"><svg viewBox="0 0 24 24"><path d="M8 8.1a4 4 0 1 1 6.4 3.2C13 12.3 12 12.6 12 14"/><circle fill="currentColor" stroke="none" cx="12" cy="18.5" r="1.35"/></svg></button>
   <button id="pause" aria-label="暫停" hidden><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
  </nav>
  <section id="overlay" hidden>
@@ -148,6 +148,10 @@
      <small>鍵盤　← → 或 A、D 轉向，W 油門，S 煞車，C 視角，H 儀表，空白鍵暫停。</small>
      <small>手把　左搖桿轉向，RT 油門，LT 煞車，A 氮氣，Y 視角，選單鍵暫停。</small>
      <small>六速手排　Q 退檔、E 升檔，手把用 LB、RB。方向盤可在「設定 → 操控 → 方向盤與踏板」校正踏板和指定撥片。</small>
+     <div id="privacy" hidden>
+      <div>遊玩統計<button id="statToggle" type="button" aria-label="參與遊玩統計" aria-pressed="false">關閉</button></div>
+      使用每天更新的隨機代碼，將來源與裝置類別、賽道、輔助設定、遊玩時間和完賽狀態傳給 APEX，供站主查看近 30 天的統計。可隨時關閉，遊戲照常運作。
+     </div>
     </div>
     <div id="results" hidden>
      <div id="award"></div><div id="lap"></div><div id="margin"></div><strong id="best"></strong><div id="elapsed" hidden></div><div id="realTime" hidden></div>
